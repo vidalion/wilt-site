@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wilt: Mo wilts while you scroll</title>
+<meta name="description" content="Wilt is a little moss creature called Mo who wilts with every minute you spend on social media. Hit your daily limit and those apps lock until midnight.">
+<meta name="theme-color" content="#1B95F2">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wilt: Mo wilts while you scroll">
+<meta property="og:description" content="A tiny moss creature who wilts as you doomscroll. At your limit, your social apps lock until midnight.">
+<meta property="og:image" content="https://vidalion.github.io/wilt-site/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--sky:#1B95F2;--blue:#0E63D8;--violet:#4A3FD0;--night:#160B4F;--ink:#16123A;--ink2:#56527A;--moss:#2DC26B;--sun:#FFC93C;--coral:#FF5A36;--pink:#FF6FB1;--cream:#FFF8EC;--line:#E7E3F3}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Nunito,system-ui,-apple-system,sans-serif;font-weight:600;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05}
+  h1{font-size:clamp(44px,7vw,84px)}
+  h2{font-size:clamp(34px,4.6vw,56px)}
+  h3{font-size:22px;font-weight:800;letter-spacing:-.01em}
+  .lede{font-size:clamp(18px,2vw,21px);max-width:34em}
+  .label{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 26px;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-white{background:#fff;color:var(--ink)}
+  .btn-glass{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+  /* nav */
+  nav{position:absolute;top:0;left:0;right:0;z-index:5}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:26px;color:#fff;text-decoration:none}
+  .logo img{width:38px;height:38px}
+  nav .links a{color:#fff;text-decoration:none;font-weight:800;margin-left:24px;opacity:.9}
+  @media (max-width:640px){nav .links a:not(.btn){display:none}}
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:var(--sky);color:#fff;padding:130px 0 90px;transition:background .5s}
+  .loops{position:absolute;inset:0;pointer-events:none}
+  .loops path{stroke:var(--blue);transition:stroke .5s}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+  .hero p.lede{margin:22px 0 32px;color:rgba(255,255,255,.88)}
+  .badges{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .soon{font-size:14px;color:rgba(255,255,255,.8);margin-top:14px}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:110px}}
+  /* phone */
+  .phone{width:min(330px,80vw);aspect-ratio:390/844;border-radius:52px;padding:11px;background:#0d0a26;box-shadow:0 40px 80px rgba(11,6,48,.35),inset 0 0 0 2px #2b2750;position:relative;margin:0 auto}
+  .phone img{width:100%;height:100%;object-fit:cover;border-radius:42px;display:block}
+  .phone::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:28px;background:#0d0a26;border-radius:20px;z-index:2}
+  /* try it */
+  .try{position:relative;overflow:hidden;background:var(--sky);color:#fff;padding:100px 0;transition:background .4s}
+  .try .wrap{position:relative;text-align:center}
+  .try p.lede{margin:16px auto 0;color:rgba(255,255,255,.85)}
+  #mo{width:min(320px,76vw);height:auto;display:block;margin:30px auto 0}
+  .readout{font-size:clamp(30px,4vw,44px);font-weight:900;margin-top:4px;min-height:1.2em}
+  .readline{color:rgba(255,255,255,.85);font-size:18px;min-height:3em;max-width:30em;margin:8px auto 0}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:min(520px,90%);height:12px;border-radius:12px;background:rgba(255,255,255,.2);margin:26px auto 0;display:block;outline-offset:6px}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:#fff;border:0;cursor:grab}
+  .ticks{display:flex;justify-content:space-between;width:min(520px,90%);margin:10px auto 0;font-size:14px;color:rgba(255,255,255,.75)}
+  /* sections */
+  section.plain{padding:100px 0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  .step{background:#fff;border-radius:28px;padding:30px;box-shadow:0 10px 30px rgba(22,18,58,.06)}
+  .num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;margin-bottom:18px}
+  .step p{color:var(--ink2);margin-top:8px}
+  @media (max-width:860px){.steps{grid-template-columns:1fr}}
+  .moods{background:var(--night);color:#fff;padding:100px 0;overflow:hidden}
+  .gallery{display:flex;gap:28px;margin-top:50px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+  .shot{flex:0 0 auto;scroll-snap-align:center;text-align:center}
+  .shot .phone{width:250px}
+  .shot p{margin-top:16px;color:rgba(255,255,255,.8);max-width:250px}
+  .shot strong{display:block;color:#fff;font-size:18px}
+  .features{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}
+  .feat{background:#fff;border-radius:28px;padding:30px;display:flex;gap:18px;align-items:flex-start;box-shadow:0 10px 30px rgba(22,18,58,.06)}
+  .dot{flex:0 0 auto;width:44px;height:44px;border-radius:14px}
+  .feat p{color:var(--ink2);margin-top:6px}
+  @media (max-width:760px){.features{grid-template-columns:1fr}}
+  .free{background:var(--moss);color:#fff;border-radius:36px;padding:48px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .free ul{list-style:none}
+  .free li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+  .free li:last-child{border:0}
+  @media (max-width:760px){.free{grid-template-columns:1fr;padding:32px}}
+  details{background:#fff;border-radius:22px;padding:22px 26px;margin-top:14px;box-shadow:0 6px 20px rgba(22,18,58,.05)}
+  summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";font-weight:900;font-size:24px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink2);margin-top:10px}
+  .cta{background:var(--violet);color:#fff;text-align:center;padding:100px 0;position:relative;overflow:hidden}
+  .cta p{color:rgba(255,255,255,.85);margin:16px auto 30px}
+  footer{background:var(--night);color:rgba(255,255,255,.75);padding:44px 0;font-size:15px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+  footer a{color:#fff;text-decoration:none;margin-right:20px}
+  :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="img/mo.svg" alt="">Wilt</a>
+    <div class="links">
+      <a href="#try">Try it</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-white" style="padding:10px 18px;font-size:15px;margin-left:24px" href="mailto:support@ridecast.co?subject=Wilt%20beta">Join the beta</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="loops" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M -60 160 C 160 40, 420 260, 640 120 S 1000 -20, 1260 60" stroke-width="44" stroke-linecap="round" fill="none"/>
+    <path d="M 1260 520 C 1080 460, 980 700, 1140 800" stroke-width="44" stroke-linecap="round" fill="none"/>
+    <path d="M -80 620 C 80 560, 200 760, 120 880" stroke-width="44" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <p class="label" style="color:rgba(255,255,255,.8)">For iPhone · coming soon</p>
+      <h1 style="margin-top:14px">Mo wilts while you scroll.</h1>
+      <p class="lede">Wilt is a little moss creature who lives on your phone. Every minute on social media takes some life out of him. Hit your daily limit and those apps lock until midnight.</p>
+      <div class="badges">
+        <a class="btn btn-white" href="mailto:support@ridecast.co?subject=Wilt%20beta">Join the beta</a>
+        <a class="btn btn-glass" href="#try">Try Mo here</a>
+      </div>
+      <p class="soon">Coming soon to the App Store. Beta testers get it first through TestFlight.</p>
+    </div>
+    <div class="phone" style="width:min(300px,78vw)"><img src="img/fresh.jpg" alt="Wilt's home screen: a happy green Mo, 10 of 60 minutes used today, and a week of healthy days"></div>
+  </div>
+</header>
+
+<section class="try" id="try" aria-labelledby="try-h">
+  <svg class="loops" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M 1260 120 C 1060 40, 960 240, 820 160" stroke-width="44" stroke-linecap="round" fill="none"/>
+    <path d="M -60 520 C 120 440, 220 700, 60 820" stroke-width="44" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="wrap">
+    <p class="label" style="color:rgba(255,255,255,.8)">Try it</p>
+    <h2 id="try-h" style="margin-top:12px">Scroll through an afternoon.</h2>
+    <p class="lede">Drag the slider. This is what an hour and a half of doomscrolling does to Mo (and to the screen).</p>
+    <svg id="mo" viewBox="0 0 200 200" role="img" aria-label="Mo"></svg>
+    <div class="readout" id="readout" aria-live="polite">Fresh as a daisy</div>
+    <p class="readline" id="readline">Bright, bouncy and very pleased with you.</p>
+    <input type="range" id="mins" min="0" max="90" step="5" value="0" aria-label="Minutes of scrolling">
+    <div class="ticks" aria-hidden="true"><span>0 min</span><span>45 min</span><span>1 hr 30 · limit</span></div>
+  </div>
+</section>
+
+<section class="plain" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="label" style="color:var(--blue)">How it works</p>
+    <h2 id="how-h" style="margin-top:12px">Three steps, then forget about it.</h2>
+    <div class="steps">
+      <div class="step"><div class="num" style="background:var(--sky)">1</div><h3>Pick the apps that rot</h3><p>Instagram, TikTok, YouTube, X, Reddit, or the whole Social category. You choose them in Apple's own Screen Time picker.</p></div>
+      <div class="step"><div class="num" style="background:var(--violet)">2</div><h3>Set a daily limit</h3><p>From 15 minutes to 3 hours, shared across all your chosen apps. An hour is a good start.</p></div>
+      <div class="step"><div class="num" style="background:var(--coral)">3</div><h3>Keep Mo green</h3><p>Mo wilts as your minutes add up. At the limit he lies down and iOS locks those apps until midnight.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="moods" aria-labelledby="moods-h">
+  <div class="wrap">
+    <p class="label" style="color:rgba(255,255,255,.7)">One glance</p>
+    <h2 id="moods-h" style="margin-top:12px">The whole screen is Mo's mood.</h2>
+    <p class="lede" style="color:rgba(255,255,255,.8);margin-top:16px">Sky blue when he's fresh. Indigo night when he's done for the day. You can read your scrolling from across the room.</p>
+    <div class="gallery">
+      <div class="shot"><div class="phone" style="width:min(300px,78vw)"><img src="img/fresh.jpg" alt="Mo fresh and green on a sky blue screen" loading="lazy"></div><p><strong>Fresh</strong>10 minutes in. Bouncy and pleased.</p></div>
+      <div class="shot"><div class="phone"><img src="img/soggy.jpg" alt="Mo soggy and mustard-coloured on a violet screen, 50 of 60 minutes used" loading="lazy"></div><p><strong>Soggy</strong>50 minutes. Droopy, sweaty, nearly there.</p></div>
+      <div class="shot"><div class="phone"><img src="img/locked.jpg" alt="Mo asleep and grey on an indigo screen, apps locked" loading="lazy"></div><p><strong>Wilted</strong>Limit hit. Apps locked until midnight.</p></div>
+      <div class="shot"><div class="phone"><img src="img/week.jpg" alt="Week chart with daily minutes, a 5-day streak and a 42-minute average" loading="lazy"></div><p><strong>Your week</strong>Healthy days, streaks and your average.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="plain" aria-labelledby="feat-h">
+  <div class="wrap">
+    <p class="label" style="color:var(--blue)">What's inside</p>
+    <h2 id="feat-h" style="margin-top:12px">Small app. Real lock.</h2>
+    <div class="features">
+      <div class="feat"><div class="dot" style="background:var(--coral)"></div><div><h3>A lock that actually locks</h3><p>At your limit, iOS itself blocks the apps you chose until midnight. Calls, messages and everything else keep working.</p></div></div>
+      <div class="feat"><div class="dot" style="background:var(--sun)"></div><div><h3>Five more minutes, at a price</h3><p>Two passes a day for when you really need one. Each pass costs Mo, and the day won't count as healthy. Strict mode turns them off.</p></div></div>
+      <div class="feat"><div class="dot" style="background:var(--moss)"></div><div><h3>Streaks of healthy days</h3><p>Finish under your limit with no passes and the streak grows. Mo is fresh again every morning, whatever happened yesterday.</p></div></div>
+      <div class="feat"><div class="dot" style="background:var(--violet)"></div><div><h3>Private by design</h3><p>No account, no tracking, no server. Apple's Screen Time only tells Wilt when you pass each five minutes, never which apps or what you did.</p></div></div>
+    </div>
+
+    <div class="free">
+      <div>
+        <p class="label" style="color:rgba(255,255,255,.85)">Pricing</p>
+        <h2 style="margin-top:12px;font-size:clamp(30px,4vw,44px)">Free while we test it.</h2>
+        <p style="margin-top:14px;color:rgba(255,255,255,.9)">Everything in the beta is free. You'll never be able to pay to unlock your apps: the whole point is that you can't buy your way out.</p>
+      </div>
+      <ul>
+        <li>Mo, and his whole range of moods</li>
+        <li>Your chosen apps and a daily limit</li>
+        <li>Lock until midnight, with optional passes</li>
+        <li>Strict mode</li>
+        <li>Week view and healthy-day streaks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="plain" id="faq" aria-labelledby="faq-h" style="padding-top:20px">
+  <div class="wrap" style="max-width:820px">
+    <p class="label" style="color:var(--blue)">FAQ</p>
+    <h2 id="faq-h" style="margin-top:12px">Questions</h2>
+    <details><summary>Can Wilt see what I do on Instagram or TikTok?</summary><p>No. Wilt uses Apple's Screen Time, which only tells the app when your total time on the apps you chose passes another five minutes. It never learns which apps you picked, what you looked at, or anything else. Nothing leaves your phone.</p></details>
+    <details><summary>What exactly gets locked?</summary><p>Only the apps, categories or websites you chose. iOS shows a Wilt screen when you try to open them. Calls, messages and every other app keep working as normal.</p></details>
+    <details><summary>When do my apps unlock?</summary><p>At midnight. Mo is fresh again each morning and your time starts from zero.</p></details>
+    <details><summary>Why does it count in five-minute steps?</summary><p>Apple's Screen Time doesn't give apps a running total, only alerts at points you choose. Wilt asks for one every five minutes, so 23 minutes shows as 20.</p></details>
+    <details><summary>Can I get around it?</summary><p>You can take up to two "5 more minutes" passes a day (or none, in strict mode), change your limit, or turn Wilt off in settings. Wilt is a nudge you choose for yourself, not a parental control.</p></details>
+    <details><summary>Is there an Android version?</summary><p>Not yet. Wilt is iPhone-only for now (iOS 16 or later).</p></details>
+    <details><summary>How do I get it?</summary><p>Wilt is in testing and coming to the App Store soon. Email <a href="mailto:support@ridecast.co?subject=Wilt%20beta">support@ridecast.co</a> to join the beta on TestFlight.</p></details>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div class="wrap">
+    <img src="img/mo.svg" alt="" width="120" height="120" style="display:block;margin:0 auto 10px">
+    <h2 id="cta-h">Keep Mo green.</h2>
+    <p class="lede">Be one of the first to try Wilt.</p>
+    <a class="btn btn-white" href="mailto:support@ridecast.co?subject=Wilt%20beta">Join the beta</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@ridecast.co">support@ridecast.co</a></div>
+    <div>© 2026 Vida Studios · Made in Aotearoa New Zealand</div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
+  const toHex = c => '#' + c.map(v => Math.round(v).toString(16).padStart(2,'0')).join('');
+  const ramp = (stops, t) => { t = Math.max(0, Math.min(1, t)); for (let i = 1; i < stops.length; i++) { const [p1,c1] = stops[i], [p0,c0] = stops[i-1]; if (t <= p1) { const k = (t-p0)/((p1-p0)||1), a = hex(c0), b = hex(c1); return toHex(a.map((v,j) => lerp(v, b[j], k))); } } return stops.at(-1)[1]; };
+  const BODY = [[0,'#2DC26B'],[0.3,'#8CC63A'],[0.55,'#E3B437'],[0.8,'#C98B4E'],[1,'#9C8FB0']];
+  const SPROUT = [[0,'#14994C'],[0.4,'#5F9A2A'],[0.7,'#A8792E'],[1,'#7A6A8C']];
+  const BG = [[0,'#1B95F2'],[0.35,'#2A6FE6'],[0.6,'#4A3FD0'],[0.85,'#2E1A93'],[1,'#160B4F']];
+  const LINE = [[0,'#0E6FE0'],[0.35,'#1C55CF'],[0.6,'#3A2FB8'],[0.85,'#24137A'],[1,'#22136B']];
+  const INK = '#16123A';
+  function blob(cx, cy, rx, ry, lump, seed = 0.6) {
+    const n = 28, p = [];
+    for (let i = 0; i < n; i++) { const a = i/n*Math.PI*2, r = 1 + lump*Math.sin(3*a+seed) + lump*0.6*Math.sin(5*a+seed*2), s = Math.sin(a), sy = s > 0 ? Math.pow(s, .85) : s; p.push([cx + Math.cos(a)*rx*r, cy + sy*ry*r]); }
+    let d = `M ${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+    for (let i = 0; i < n; i++) { const p0 = p[(i-1+n)%n], p1 = p[i], p2 = p[(i+1)%n], p3 = p[(i+2)%n]; d += ` C ${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)}, ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+    return d + ' Z';
+  }
+  const LIMIT = 90;
+  const COPY = {
+    fresh: ['Fresh as a daisy', 'Bright, bouncy and very pleased with you.'],
+    fine: ['Doing fine', 'A little less bounce. Mo has noticed the scrolling.'],
+    wobbly: ['Wobbly', 'Mo is going a bit limp around the edges.'],
+    soggy: ['Soggy', 'Droopy eyes, droopy leaf. Mo could really use a break.'],
+    asleep: ['Lights out', 'Limit reached. Mo lies down and your apps lock until midnight.'],
+  };
+  const fmt = m => m < 60 ? `${m} min` : (m % 60 ? `${Math.floor(m/60)} hr ${m%60} min` : `${m/60} hr`);
+  function draw(min) {
+    const asleep = min >= LIMIT;
+    const ratio = min / LIMIT;
+    const w = Math.min(1, Math.min(ratio, 1) * 0.85 + (asleep ? 0.15 : 0));
+    const mood = asleep ? 'asleep' : ratio < 0.25 ? 'fresh' : ratio < 0.5 ? 'fine' : ratio < 0.75 ? 'wobbly' : 'soggy';
+    const cx = 100, rx = lerp(62,72,w) + (asleep?4:0), ry = lerp(56,44,w) - (asleep?4:0), cy = lerp(116,132,w) + (asleep?6:0), top = cy - ry;
+    const body = ramp(BODY, asleep ? 1 : w), sp = ramp(SPROUT, asleep ? 1 : w);
+    const droop = asleep ? 92 : lerp(0, 100, Math.pow(w, 1.15)), st = lerp(24, 20, w);
+    const ey = cy - lerp(4,0,w), ex = lerp(22,25,w), my = ey + 17;
+    const S = `stroke="${INK}" stroke-width="4.5" stroke-linecap="round" fill="none"`;
+    let eyes = '', mouth = '';
+    for (const k of [-1, 1]) {
+      const x = cx + k*ex;
+      eyes += mood === 'fresh' ? `<path d="M ${x-8} ${ey+2} Q ${x} ${ey-8} ${x+8} ${ey+2}" ${S}/>`
+        : mood === 'fine' ? `<ellipse cx="${x}" cy="${ey}" rx="5" ry="6" fill="${INK}"/>`
+        : mood === 'wobbly' ? `<path d="M ${x-8} ${ey} H ${x+8}" ${S}/>`
+        : mood === 'soggy' ? `<path d="M ${x-8*k} ${ey-4} L ${x+8*k} ${ey+3}" ${S}/>`
+        : `<path d="M ${x-8} ${ey-1} Q ${x} ${ey+7} ${x+8} ${ey-1}" ${S}/>`;
+    }
+    mouth = mood === 'fresh' ? `<path d="M ${cx-13} ${my-2} Q ${cx} ${my+13} ${cx+13} ${my-2}" ${S}/>`
+      : mood === 'fine' ? `<path d="M ${cx-9} ${my} Q ${cx} ${my+7} ${cx+9} ${my}" ${S}/>`
+      : mood === 'wobbly' ? `<path d="M ${cx-8} ${my+2} H ${cx+8}" ${S}/>`
+      : mood === 'soggy' ? `<path d="M ${cx-12} ${my+3} q 4 -5 8 0 t 8 0 t 8 0" ${S}/>`
+      : `<ellipse cx="${cx}" cy="${my+1}" rx="3.5" ry="4" fill="${INK}"/>`;
+    const cheeks = (mood === 'fresh' || mood === 'fine') ? `<circle cx="${cx-ex-12}" cy="${ey+12}" r="6" fill="#FF6FB1" opacity=".45"/><circle cx="${cx+ex+12}" cy="${ey+12}" r="6" fill="#FF6FB1" opacity=".45"/>` : '';
+    const sweat = (mood === 'soggy' || mood === 'wobbly') ? `<path d="M ${cx+rx*.7} ${cy-ry*.55} q -5 8 0 12 q 5 -4 0 -12 Z" fill="#8FD3FF" opacity="${mood==='soggy'?1:.6}"/>` : '';
+    const fizz = mood === 'soggy' ? `<g stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"><path d="M ${cx-rx-8} ${cy-ry-2} l 5 -5 l 3 6 l 5 -5"/><path d="M ${cx+rx-4} ${cy-ry-12} l 5 -5 l 3 6 l 5 -5"/></g>` : '';
+    const zz = asleep ? `<text x="${cx+rx*.5}" y="${top-10}" font-size="22" font-weight="900" fill="#fff" opacity=".85" font-family="Nunito">z</text><text x="${cx+rx*.5+18}" y="${top-30}" font-size="15" font-weight="900" fill="#fff" opacity=".6" font-family="Nunito">z</text>` : '';
+    const tilt = asleep ? -7 : lerp(0, -4, w);
+    document.getElementById('mo').innerHTML = `
+      <ellipse cx="${cx}" cy="${cy+ry+9}" rx="${rx*.8}" ry="6" fill="#0B0630" opacity=".18"/>
+      <g transform="rotate(${tilt} ${cx} ${cy+ry})">
+        <g transform="rotate(${droop} ${cx} ${top+5})">
+          <path d="M ${cx} ${top+6} Q ${cx-3} ${top-st/2} ${cx+1} ${top-st}" stroke="${sp}" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M ${cx+1} ${top-st} C ${cx-6} ${top-st-12}, ${cx-24} ${top-st-8}, ${cx-26} ${top-st+4} C ${cx-16} ${top-st+8}, ${cx-5} ${top-st+5}, ${cx+1} ${top-st} Z" fill="${sp}"/>
+          <path d="M ${cx+1} ${top-st} C ${cx+7} ${top-st-13}, ${cx+22} ${top-st-12}, ${cx+26} ${top-st-2} C ${cx+16} ${top-st+3}, ${cx+6} ${top-st+3}, ${cx+1} ${top-st} Z" fill="${sp}"/>
+        </g>
+        <path d="${blob(cx, cy, rx, ry, lerp(.018,.045,w))}" fill="${body}"/>
+        <ellipse cx="${cx-rx*.38}" cy="${cy-ry*.5}" rx="${rx*.2}" ry="${ry*.12}" fill="#fff" opacity="${lerp(.28,.08,w)}" transform="rotate(-20 ${cx-rx*.38} ${cy-ry*.5})"/>
+        ${cheeks}${eyes}${mouth}${sweat}
+      </g>${fizz}${zz}`;
+    const sec = document.getElementById('try');
+    sec.style.background = ramp(BG, w);
+    sec.querySelectorAll('.loops path').forEach(p => p.style.stroke = ramp(LINE, w));
+    const [title, line] = COPY[mood];
+    document.getElementById('readout').textContent = min === 0 ? title : asleep ? `${fmt(min)}: lights out` : `${fmt(min)} in: ${title.toLowerCase()}`;
+    document.getElementById('readline').textContent = min === 0 ? 'Drag the slider to start scrolling.' : line;
+  }
+  const r = document.getElementById('mins');
+  r.addEventListener('input', () => draw(+r.value));
+  draw(0);
+})();
+</script>
+</body>
+</html>
